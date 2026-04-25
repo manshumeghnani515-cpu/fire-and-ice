@@ -1,0 +1,119 @@
+{% schema %}
+{
+  "name": "Category Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "our top categories"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Name",
+          "default": "Category Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Category Icon"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Slider",
+      "blocks": [
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .category-two__item .category-icon {
+    width: 120px !important;
+    height: 120px !important;
+    min-width: 120px !important;
+    min-height: 120px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+  }
+
+  .category-two__item .category-icon img {
+    width: 80px !important;
+    height: 80px !important;
+    max-width: 80px !important;
+    max-height: 80px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+</style>
+
+<section class="category-area category-two pb-130 pt-130" style="background-color: #000000">
+  <div class="container">
+    <div class="bor-bottom pb-130">
+
+      <div class="sub-title text-center mb-65 wow fadeInUp" data-wow-delay=".1s">
+        <h3>
+          <span class="title-icon"></span>
+          {{ section.settings.heading }}
+          <span class="title-icon"></span>
+        </h3>
+      </div>
+
+      <div style="display:flex; justify-content:center; align-items:center; gap:60px; flex-wrap:wrap;">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}>
+            <div class="category__item category-two__item text-center">
+              <a href="{{ block.settings.link | default: '#' }}" class="category__image d-block">
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.title }}">
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+                <div class="category-icon" style="width:120px !important; height:120px !important; min-width:120px !important; min-height:120px !important; display:flex !important; align-items:center !important; justify-content:center !important; border-radius:50% !important;">
+                  {%- if block.settings.icon != blank -%}
+                    <img
+                      src="{{ block.settings.icon | image_url: width: 80 }}"
+                      alt="icon"
+                      style="width:80px !important; height:80px !important; max-width:80px !important; object-fit:contain !important;"
+                    >
+                  {%- endif -%}
+                </div>
+              </a>
+              <h4 class="mt-30">
+                <a href="{{ block.settings.link | default: '#' }}">{{ block.settings.title }}</a>
+              </h4>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+</section>````````````````````````````````````````````

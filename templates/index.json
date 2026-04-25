@@ -1,0 +1,455 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "slide_tV4qgY": {
+          "type": "slide",
+          "settings": {
+            "bg_image": "shopify://shop_images/banner-two-image3.jpg",
+            "discount_tag": "GET 25% OFF NOW",
+            "discount_highlight": "25% OFF",
+            "heading_normal": "Where Precision",
+            "heading_highlight": "Meets  Purity.",
+            "description": "Every batch begins with carefully selected fresh-frozen material, processed through <br>refined ice-water extraction and low-temperature pressing. No solvents. No shortcuts. No compromise.",
+            "price_label": "Starting Price",
+            "price": "$99.00"
+          }
+        },
+        "slide_BaKkBG": {
+          "type": "slide",
+          "settings": {
+            "bg_image": "shopify://shop_images/banner-two-image1.jpg",
+            "discount_tag": "GET 25% OFF NOW",
+            "discount_highlight": "25% OFF",
+            "heading_normal": "Fits Any Pen",
+            "heading_highlight": "Tastes Like Fire.",
+            "description": "Universal 510-thread carts filled with live hash rosin.\nCompatible with any standard battery. <br>Strain-specific,\nsolventless, and held to the same uncompromised\nstandard as every Fire On Ice product.",
+            "price_label": "Starting Price",
+            "price": "$99"
+          }
+        },
+        "slide_g8jFBL": {
+          "type": "slide",
+          "settings": {
+            "bg_image": "shopify://shop_images/banner-two-image2.jpg",
+            "discount_tag": "GET 25% OFF NOW",
+            "discount_highlight": "25% OFF",
+            "heading_normal": "Pure Rosin",
+            "heading_highlight": "Anytime.",
+            "description": "Live hash rosin in a draw-activated disposable vape. No setup, no charging — clean terpene-forward vapor from<br> the first pull. Zero additives, full potency, true-to-strain flavor.",
+            "price_label": "Starting Price",
+            "price": "$99"
+          }
+        }
+      },
+      "block_order": [
+        "slide_tV4qgY",
+        "slide_BaKkBG",
+        "slide_g8jFBL"
+      ],
+      "settings": {
+        "shape_left": "shopify://shop_images/left-arrow.png",
+        "shape_right": "shopify://shop_images/right-arrow-angle_1.png",
+        "fire_icon": "shopify://shop_images/fire.svg",
+        "btn_one_text": "Shop Now",
+        "btn_one_url": "",
+        "btn_two_text": "View Details",
+        "btn_two_url": ""
+      }
+    },
+    "slider_KV78Gh": {
+      "type": "slider",
+      "name": "Marquee Text Slider",
+      "settings": {
+        "separator_icon": "shopify://shop_images/fire.svg",
+        "item1": "Live Hash Rosin",
+        "item2": "Solventless",
+        "item3": "Terpene Rich",
+        "item4": "True To Strain",
+        "item5": "No Additives",
+        "item6": "Premium Quality",
+        "item7": "Live Hash Rosin",
+        "item8": "Solventless",
+        "item9": "Terpene Rich"
+      }
+    },
+    "category2_gU8k4C": {
+      "type": "category2",
+      "blocks": {
+        "category_DtpWbw": {
+          "type": "category",
+          "settings": {
+            "title": "Live Hash Rosin",
+            "icon": "shopify://shop_images/category-icon1.png",
+            "link": ""
+          }
+        },
+        "category_Vpqgg9": {
+          "type": "category",
+          "settings": {
+            "title": "Rosin Disposable Vapes",
+            "icon": "shopify://shop_images/category-icon2.png",
+            "link": ""
+          }
+        },
+        "category_6MRMr8": {
+          "type": "category",
+          "settings": {
+            "title": "510 Thread Vape Carts",
+            "icon": "shopify://shop_images/category-icon3.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_DtpWbw",
+        "category_Vpqgg9",
+        "category_6MRMr8"
+      ],
+      "custom_css": [
+        "/* Category Section Responsive Fix */.category__item,.category-two__item {width: 100% !important; box-sizing: border-box !important;}",
+        ".category__image img {width: 100% !important; height: auto !important; object-fit: cover !important;}",
+        ".category__slider-responsive .swiper-slide {height: auto !important;}",
+        " /* Bootstrap conflict fix */.category-area .container {max-width: 1320px !important; padding-left: 15px !important; padding-right: 15px !important;}"
+      ],
+      "name": "Category Slider",
+      "settings": {
+        "heading": "our top categories"
+      }
+    },
+    "view_area_E6KHek": {
+      "type": "ViewArea",
+      "blocks": {
+        "view_item_qnwBVP": {
+          "type": "view_item",
+          "settings": {
+            "heading": "New To Rosin?",
+            "text": "Discover clean vapor, rich terpenes, and a smoother experience with no additives or compromises.",
+            "link": "",
+            "button": "Shop Now",
+            "image": "shopify://shop_images/view-image2.jpg"
+          }
+        },
+        "view_item_nRqKPn": {
+          "type": "view_item",
+          "settings": {
+            "heading": "Ready To Use",
+            "text": "No setup. No charging. Just draw-activated rosin disposables crafted for convenience and purity.",
+            "link": "",
+            "button": "Shop Now",
+            "image": "shopify://shop_images/view-image3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "view_item_qnwBVP",
+        "view_item_nRqKPn"
+      ],
+      "name": "View Area Section",
+      "settings": {
+        "bg_image": "shopify://shop_images/view-bg_38541633-5195-4399-9b7b-ede59e3122b6.jpg",
+        "left_image": "shopify://shop_images/view-image1.jpg",
+        "left_heading": "The Best Rosin Experience",
+        "left_text": "Small-batch solventless extracts made from fresh-frozen material to preserve full-spectrum flavor and potency.",
+        "left_link": "",
+        "left_button": "Shop Now",
+        "offer_icon": "shopify://shop_images/fire.svg",
+        "offer_text": "GET",
+        "offer_highlight": "25% OFF NOW"
+      }
+    },
+    "product_tabs_Yk7WHW": {
+      "type": "productTabs",
+      "blocks": {
+        "latest_product_YtdfJQ": {
+          "type": "latest_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image1.png",
+            "back_image": "shopify://shop_images/product-image1.png",
+            "title": "Disposable Sub-Ohm Tank",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "latest_product_JRH8Qi": {
+          "type": "latest_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image6.png",
+            "back_image": "shopify://shop_images/product-image3.png",
+            "title": "POP Extra                                                Strawberry",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "latest_product_ayTrwd": {
+          "type": "latest_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image3.png",
+            "back_image": "shopify://shop_images/product-image8.png",
+            "title": "100ml Nic Salt Juice",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "latest_product_iwwEpn": {
+          "type": "latest_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image5.png",
+            "back_image": "shopify://shop_images/product-image8.png",
+            "title": "100ml Nic Salt Juice",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "latest_product_zzAcXe": {
+          "type": "latest_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image3.png",
+            "back_image": "shopify://shop_images/product-image8.png",
+            "title": "100ml Nic Salt Juice",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "latest_product_cN6pHW": {
+          "type": "latest_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image1.png",
+            "back_image": "shopify://shop_images/product-image8.png",
+            "title": "100ml Nic Salt Juice",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "latest_product_VGj8Tb": {
+          "type": "latest_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image8.png",
+            "back_image": "shopify://shop_images/product-image8.png",
+            "title": "100ml Nic Salt Juice",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "latest_product_zTnfta": {
+          "type": "latest_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image7.png",
+            "back_image": "shopify://shop_images/product-image8.png",
+            "title": "100ml Nic Salt Juice",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "featured_product_ThLUVt": {
+          "type": "featured_product",
+          "settings": {
+            "product": "",
+            "title": "Product Name",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "toprated_product_6WdQxh": {
+          "type": "toprated_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image7.png",
+            "back_image": "shopify://shop_images/product-image7.png",
+            "title": "POP Extra Strawberry",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "toprated_product_PADzMp": {
+          "type": "toprated_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image5.png",
+            "back_image": "shopify://shop_images/product-image3.png",
+            "title": "GeekVape Obelisk Pod",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "toprated_product_qVpFFF": {
+          "type": "toprated_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image7.png",
+            "back_image": "shopify://shop_images/product-image3.png",
+            "title": "GeekVape Obelisk Pod",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "toprated_product_tAFrWE": {
+          "type": "toprated_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image6.png",
+            "back_image": "shopify://shop_images/product-image3.png",
+            "title": "GeekVape Obelisk Pod",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "featured_product_ig3gTD": {
+          "type": "featured_product",
+          "settings": {
+            "product": "",
+            "front_image": "shopify://shop_images/product-image3.png",
+            "back_image": "shopify://shop_images/product-image4_1.png",
+            "title": "GeekVape Obelisk Pod",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        },
+        "featured_product_DRm9gU": {
+          "type": "featured_product",
+          "settings": {
+            "product": "xyz",
+            "front_image": "shopify://shop_images/product-image5.png",
+            "back_image": "shopify://shop_images/product-image4.png",
+            "title": "GeekVape Obelisk Pod",
+            "old_price": "$74.50",
+            "new_price": "$49.50",
+            "stars": 5,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "latest_product_YtdfJQ",
+        "latest_product_JRH8Qi",
+        "latest_product_ayTrwd",
+        "latest_product_iwwEpn",
+        "latest_product_zzAcXe",
+        "latest_product_cN6pHW",
+        "latest_product_VGj8Tb",
+        "latest_product_zTnfta",
+        "featured_product_ThLUVt",
+        "toprated_product_6WdQxh",
+        "toprated_product_PADzMp",
+        "toprated_product_qVpFFF",
+        "toprated_product_tAFrWE",
+        "featured_product_ig3gTD",
+        "featured_product_DRm9gU"
+      ],
+      "name": "Product Tabs Section",
+      "settings": {
+        "heading": "latest arrival products",
+        "tab1_label": "latest item",
+        "tab2_label": "top ratting",
+        "tab3_label": "featured products"
+      }
+    },
+    "discount_a3WbY4": {
+      "type": "Discount",
+      "name": "Discount Area",
+      "settings": {
+        "bg_image": "shopify://shop_images/discount-bg2.jpg",
+        "discount_image": "shopify://shop_images/discount-image2.png",
+        "heading": "find your best favourite",
+        "description": "Sell Globally in Minutes With Localized Currencies, Languages, and Experience in Every Market. Only a Variety of Vaping Products crafted with precision and purity at every step.",
+        "btn_text": "Shop Now",
+        "btn_url": "",
+        "off_text": "GET 25% OFF NOW",
+        "off_highlight": "25% OFF",
+        "off_url": ""
+      }
+    },
+    "newarival_pEAKJP": {
+      "type": "Newarival",
+      "blocks": {
+        "slide_nrnDXG": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/product-image5.png"
+          }
+        },
+        "slide_MWMcqA": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/product-image5.png"
+          }
+        }
+      },
+      "block_order": [
+        "slide_nrnDXG",
+        "slide_MWMcqA"
+      ],
+      "name": "Get Now Area",
+      "settings": {
+        "offer_text": "GET 25% OFF NOW",
+        "offer_highlight": "25% OFF",
+        "heading": "Latest Arrival Products",
+        "old_price": "$99.00",
+        "new_price": "$49.00",
+        "description": "Premium live hash rosin products crafted for flavor, potency, and consistency. Every batch is processed with precision to deliver a true-to-strain experience.",
+        "feature1": "100% Natural",
+        "feature2": "Coupon $61.99, Code: W2",
+        "feature3": "30 Day Refund",
+        "timer_heading": "HUNGRY UP !",
+        "timer_label": "Offer end in :",
+        "end_date": "2026-12-31",
+        "bg_image": "shopify://shop_images/get-bg.png"
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "slider_KV78Gh",
+    "category2_gU8k4C",
+    "view_area_E6KHek",
+    "product_tabs_Yk7WHW",
+    "discount_a3WbY4",
+    "newarival_pEAKJP"
+  ]
+}

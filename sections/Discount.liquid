@@ -1,0 +1,108 @@
+{% schema %}
+{
+  "name": "Discount Area",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "discount_image",
+      "label": "Left Side Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "find your best favourite"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Sell globally in minutes with localized currencies languages, and experie in every market. only a variety of vaping products"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "off_text",
+      "label": "Offer Text",
+      "default": "GET 25% OFF NOW"
+    },
+    {
+      "type": "text",
+      "id": "off_highlight",
+      "label": "Offer Highlighted Word",
+      "default": "25% OFF"
+    },
+    {
+      "type": "url",
+      "id": "off_url",
+      "label": "Offer Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discount Area"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="discount-area bg-image" {% if section.settings.bg_image %}style="background-image: url('{{ section.settings.bg_image | image_url: width: 1920 }}'); background-size: cover; background-position: center; background-repeat: no-repeat;"{% endif %}>
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+        <div class="image mb-5 mb-lg-0">
+          {% if section.settings.discount_image %}
+            <img src="{{ section.settings.discount_image | image_url: width: 600 }}" alt="image">
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="discount__item ps-0 pb-5 pb-lg-0 ps-lg-5">
+          <div class="section-header">
+
+            <div class="section-title-icon wow fadeInUp" data-wow-delay=".1s">
+              <span class="title-icon mr-10"></span>
+              <h2>{{ section.settings.heading }}</h2>
+            </div>
+
+            <p class="mt-30 mb-55 wow fadeInUp" data-wow-delay=".2s">
+              {{ section.settings.description }}
+            </p>
+
+            <a class="btn-one wow fadeInUp" data-wow-delay=".3s" href="{{ section.settings.btn_url | default: '#' }}">
+              <span>{{ section.settings.btn_text }}</span>
+            </a>
+
+            <a class="off-btn wow fadeInUp" data-wow-delay=".4s" href="{{ section.settings.off_url | default: '#' }}">
+              <img class="mr-10" src="{{ 'fire.svg' | asset_url }}" alt="icon">
+              {% assign off_text = section.settings.off_text %}
+              {% assign off_highlight = section.settings.off_highlight %}
+              {% assign before = off_text | split: off_highlight | first %}
+              {% assign after = off_text | split: off_highlight | last %}
+              {{ before }}<span class="primary-color">{{ off_highlight }}</span>{{ after }}
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

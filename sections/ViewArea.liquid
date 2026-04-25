@@ -1,0 +1,169 @@
+<section class="view-area ">
+  <div class="bg-image view__bg" 
+     style="background-image: url('{{ section.settings.bg_image | image_url }}');">
+</div>
+
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- LEFT BIG BLOCK -->
+      <div class="col-lg-6">
+        <div class="view__left-item">
+          <div class="image">
+            <img src="{{ section.settings.left_image | image_url }}" alt="image">
+          </div>
+
+          <div class="view__left-content sub-bg">
+            <h2>
+              <a class="primary-hover" href="{{ section.settings.left_link }}">
+                {{ section.settings.left_heading }}
+              </a>
+            </h2>
+
+            <p class="fw-600">
+              {{ section.settings.left_text }}
+            </p>
+
+            <a class="btn-two" href="{{ section.settings.left_link }}">
+              <span>{{ section.settings.left_button }}</span>
+            </a>
+
+            <a class="off-btn" href="#">
+              <img class="mr-10" src="{{ section.settings.offer_icon | image_url }}" alt="icon">
+              {{ section.settings.offer_text }}
+              <span class="primary-color">{{ section.settings.offer_highlight }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE BLOCKS -->
+      <div class="col-lg-6">
+
+        {% for block in section.blocks %}
+        <div class="view__item mb-25">
+          <div class="view__content">
+            <h3>
+              <a class="primary-hover" href="{{ block.settings.link }}">
+                {{ block.settings.heading }}
+              </a>
+            </h3>
+
+            <p>{{ block.settings.text }}</p>
+
+            <a class="btn-two" href="{{ block.settings.link }}">
+              <span>{{ block.settings.button }}</span>
+            </a>
+          </div>
+
+          <div class="view__image">
+            <img src="{{ block.settings.image | image_url }}" alt="image">
+          </div>
+        </div>
+        {% endfor %}
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "View Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Image"
+    },
+    {
+      "type": "text",
+      "id": "left_heading",
+      "label": "Left Heading",
+      "default": "The best e-liquid bundles"
+    },
+    {
+      "type": "textarea",
+      "id": "left_text",
+      "label": "Left Description",
+      "default": "Sell globally in minutes with localized currencies languages."
+    },
+    {
+      "type": "url",
+      "id": "left_link",
+      "label": "Left Link"
+    },
+    {
+      "type": "text",
+      "id": "left_button",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_icon",
+      "label": "Offer Icon"
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "label": "Offer Text",
+      "default": "GET"
+    },
+    {
+      "type": "text",
+      "id": "offer_highlight",
+      "label": "Offer Highlight",
+      "default": "25% OFF NOW"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "view_item",
+      "name": "Right Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "New to vaping?"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Whereas recognition of the inherent dignity"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Button Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "View Section",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

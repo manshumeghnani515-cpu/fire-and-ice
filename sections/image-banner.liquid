@@ -1,0 +1,229 @@
+{% schema %}
+{
+  "name": "Banner Slider",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "shape_left",
+      "label": "Left Shape Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "shape_right",
+      "label": "Right Shape Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "fire_icon",
+      "label": "Fire Icon"
+    },
+    {
+      "type": "text",
+      "id": "btn_one_text",
+      "label": "Button 1 Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_one_url",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "btn_two_text",
+      "label": "Button 2 Text",
+      "default": "View Details"
+    },
+    {
+      "type": "url",
+      "id": "btn_two_url",
+      "label": "Button 2 Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "text",
+          "id": "discount_tag",
+          "label": "Discount Tag Text",
+          "default": "GET 25% OFF NOW"
+        },
+        {
+          "type": "text",
+          "id": "discount_highlight",
+          "label": "Highlighted Word",
+          "default": "25% OFF"
+        },
+        {
+          "type": "text",
+          "id": "heading_normal",
+          "label": "Heading Normal Text",
+          "default": "h"
+        },
+        {
+          "type": "text",
+          "id": "heading_highlight",
+          "label": "Heading Highlighted Word",
+          "default": "vaping"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Sell globally in minutes with localized currencies languages, and experience in every market."
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Price Label",
+          "default": "Starting Price"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$99.00"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Slider",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .banner-two {
+    position: relative;
+    overflow: hidden;
+  }
+  .banner-two .swiper-slide {
+    position: relative;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .banner-two .slide-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+  .banner-two .container {
+    position: relative;
+    z-index: 1;
+  }
+</style>
+
+<section class="banner-two">
+
+  {% if section.settings.shape_left %}
+  <div class="banner-two__shape-left d-none d-lg-block wow bounceInLeft" data-wow-duration="1s" data-wow-delay=".5s">
+    <img src="{{ section.settings.shape_left | image_url: width: 400 }}" alt="shape">
+  </div>
+  {% endif %}
+
+  {% if section.settings.shape_right %}
+  <div class="banner-two__shape-right d-none d-lg-block wow bounceInRight" data-wow-duration="1s" data-wow-delay=".1s">
+    <img class="sway_Y__animation" src="{{ section.settings.shape_right | image_url: width: 400 }}" alt="shape">
+  </div>
+  {% endif %}
+
+  <div class="swiper banner-two__slider">
+    <div class="swiper-wrapper">
+
+      {% for block in section.blocks %}
+        {% if block.type == 'slide' %}
+        <div class="swiper-slide" {{ block.shopify_attributes }}>
+
+          {% if block.settings.bg_image %}
+   <div class="slide-bg" style="
+  background-image: url('{{ block.settings.bg_image | image_url: width: 1920 }}');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;">
+</div>
+          {% endif %}
+
+          <div class="container">
+            <div class="banner-two__content">
+
+              <h4 data-animation="fadeInUp" data-delay="1s">
+                {% if section.settings.fire_icon %}
+                <img src="{{ 'fire.svg' | asset_url }}" alt="icon">
+                {% endif %}
+                {% assign tag_text = block.settings.discount_tag %}
+                {% assign highlight = block.settings.discount_highlight %}
+                {% assign before = tag_text | split: highlight | first %}
+                {% assign after = tag_text | split: highlight | last %}
+                {{ before }}<span class="primary-color">{{ highlight }}</span>{{ after }}
+              </h4>
+
+              <h1 data-animation="fadeInUp" data-delay="1.3s">
+  {{ block.settings.heading_normal }} <br>
+  <span class="primary-color">{{ block.settings.heading_highlight }}</span>
+</h1>
+
+            <p class="mt-40" data-animation="fadeInUp" data-delay="1.5s" style="color: #ffffff;">
+  {{ block.settings.description }}
+</p>
+
+              <div class="banner-two__info mt-30" data-animation="fadeInUp" data-delay="1.7s">
+                <span class="mb-10">{{ block.settings.price_label }}</span>
+                <h3>{{ block.settings.price }}</h3>
+              </div>
+
+              <div class="btn-wrp mt-65">
+                <a href="{{ section.settings.btn_one_url }}" class="btn-one" data-animation="fadeInUp" data-delay="1.8s">
+                  <span>{{ section.settings.btn_one_text }}</span>
+                </a>
+                <a href="{{ section.settings.btn_two_url }}" class="btn-one-light ml-20" data-animation="fadeInUp" data-delay="1.9s">
+                  <span>{{ section.settings.btn_two_text }}</span>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+
+    </div>
+  </div>
+
+  <div class="banner-two__arry-btn">
+    <button class="arry-prev mb-15 banner-two__arry-prev">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="arry-next active banner-two__arry-next">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+</section>
+

@@ -1,0 +1,200 @@
+{% assign icon_url = section.settings.separator_icon | image_url: width: 30 %}
+{% unless section.settings.separator_icon %}
+  {% assign icon_url = 'title-left.svg' | asset_url %}
+{% endunless %}
+
+<div class="container">
+  <div class="bor-top pb-40"></div>
+</div>
+
+<div class="marquee-wrapper text-slider" style="background-color: #000000; overflow: hidden;">
+  <div class="marquee-inner to-left">
+    <ul class="marqee-list d-flex">
+
+      <li class="marquee-item">
+        {{ section.settings.item1 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item2 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item3 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item4 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item5 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item6 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item7 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item8 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item9 }}
+        <img src="{{ icon_url }}" alt="icon">
+      </li>
+
+      <li class="marquee-item">
+        {{ section.settings.item1 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item2 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item3 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item4 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item5 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item6 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item7 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item8 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item9 }}
+        <img src="{{ icon_url }}" alt="icon">
+      </li>
+
+      <li class="marquee-item">
+        {{ section.settings.item1 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item2 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item3 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item4 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item5 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item6 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item7 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item8 }}
+        <img src="{{ icon_url }}" alt="icon">
+        {{ section.settings.item9 }}
+        <img src="{{ icon_url }}" alt="icon">
+      </li>
+
+    </ul>
+  </div>
+</div>
+
+<div class="container">
+  <div class="bor-top pb-65"></div>
+</div>
+
+<style>
+  .marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .marquee-inner.to-left {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 20s linear infinite;
+  }
+
+  .marqee-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: max-content;
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+    padding: 12px 16px;
+    font-size: 50px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .marquee-item img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  @keyframes marquee-left {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-33.33%); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Marquee Text Slider",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "separator_icon",
+      "label": "Separator Icon"
+    },
+    {
+      "type": "text",
+      "id": "item1",
+      "label": "Item 1",
+      "default": "E-Cigarettes"
+    },
+    {
+      "type": "text",
+      "id": "item2",
+      "label": "Item 2",
+      "default": "Vape Pens"
+    },
+    {
+      "type": "text",
+      "id": "item3",
+      "label": "Item 3",
+      "default": "Vape Juice"
+    },
+    {
+      "type": "text",
+      "id": "item4",
+      "label": "Item 4",
+      "default": "E-Cigarettes"
+    },
+    {
+      "type": "text",
+      "id": "item5",
+      "label": "Item 5",
+      "default": "Vape Pens"
+    },
+    {
+      "type": "text",
+      "id": "item6",
+      "label": "Item 6",
+      "default": "Vape Juice"
+    },
+    {
+      "type": "text",
+      "id": "item7",
+      "label": "Item 7",
+      "default": "E-Cigarettes"
+    },
+    {
+      "type": "text",
+      "id": "item8",
+      "label": "Item 8",
+      "default": "Vape Pens"
+    },
+    {
+      "type": "text",
+      "id": "item9",
+      "label": "Item 9",
+      "default": "E-Cigarettes"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee Text Slider"
+    }
+  ]
+}
+{% endschema %}

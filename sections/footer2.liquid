@@ -1,0 +1,357 @@
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Footer Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "Copyright 2023  All Rights Reserved"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon",
+      "label": "Payment Icon"
+    },
+    {
+      "type": "header",
+      "content": "Column 1 - Customer Service"
+    },
+    {
+      "type": "text",
+      "id": "col1_title",
+      "label": "Column 1 Title",
+      "default": "Customer Service"
+    },
+    {
+      "type": "text",
+      "id": "col1_link1_text",
+      "label": "Link 1 Text",
+      "default": "Help Portal"
+    },
+    {
+      "type": "url",
+      "id": "col1_link1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "col1_link2_text",
+      "label": "Link 2 Text",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "col1_link2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "col1_link3_text",
+      "label": "Link 3 Text",
+      "default": "Delivery Information"
+    },
+    {
+      "type": "url",
+      "id": "col1_link3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "col1_link4_text",
+      "label": "Link 4 Text",
+      "default": "Click and Collect"
+    },
+    {
+      "type": "url",
+      "id": "col1_link4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "text",
+      "id": "col1_link5_text",
+      "label": "Link 5 Text",
+      "default": "Refunds and Returns"
+    },
+    {
+      "type": "url",
+      "id": "col1_link5_url",
+      "label": "Link 5 URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 2 - Get to Know Us"
+    },
+    {
+      "type": "text",
+      "id": "col2_title",
+      "label": "Column 2 Title",
+      "default": "Get to Know Us"
+    },
+    {
+      "type": "text",
+      "id": "col2_link1_text",
+      "label": "Link 1 Text",
+      "default": "About Us"
+    },
+    {
+      "type": "url",
+      "id": "col2_link1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "col2_link2_text",
+      "label": "Link 2 Text",
+      "default": "News & Blog"
+    },
+    {
+      "type": "url",
+      "id": "col2_link2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "col2_link3_text",
+      "label": "Link 3 Text",
+      "default": "Careers"
+    },
+    {
+      "type": "url",
+      "id": "col2_link3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "col2_link4_text",
+      "label": "Link 4 Text",
+      "default": "Investors"
+    },
+    {
+      "type": "url",
+      "id": "col2_link4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "text",
+      "id": "col2_link5_text",
+      "label": "Link 5 Text",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "col2_link5_url",
+      "label": "Link 5 URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 3 - Collections"
+    },
+    {
+      "type": "text",
+      "id": "col3_title",
+      "label": "Column 3 Title",
+      "default": "vapes new collections"
+    },
+    {
+      "type": "text",
+      "id": "col3_link1_text",
+      "label": "Link 1 Text",
+      "default": "E-Cigarettes"
+    },
+    {
+      "type": "url",
+      "id": "col3_link1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "col3_link2_text",
+      "label": "Link 2 Text",
+      "default": "Vape Pens"
+    },
+    {
+      "type": "url",
+      "id": "col3_link2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "col3_link3_text",
+      "label": "Link 3 Text",
+      "default": "Pod Systems"
+    },
+    {
+      "type": "url",
+      "id": "col3_link3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "col3_link4_text",
+      "label": "Link 4 Text",
+      "default": "Disposable Vapes"
+    },
+    {
+      "type": "url",
+      "id": "col3_link4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "text",
+      "id": "col3_link5_text",
+      "label": "Link 5 Text",
+      "default": "Nicotine Salt Devices"
+    },
+    {
+      "type": "url",
+      "id": "col3_link5_url",
+      "label": "Link 5 URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 4 - Newsletter & Social"
+    },
+    {
+      "type": "text",
+      "id": "col4_title",
+      "label": "Newsletter Title",
+      "default": "get newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email Placeholder",
+      "default": "Your Email"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "Twitter URL"
+    },
+    {
+      "type": "url",
+      "id": "linkedin_url",
+      "label": "LinkedIn URL"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}
+
+<footer class="footer-area bg-image" {% if section.settings.bg_image %}style="background-image: url('{{ section.settings.bg_image | image_url: width: 1920 }}'); background-size: cover; background-position: center; background-repeat: no-repeat;"{% endif %}>
+  <div class="container">
+    <div class="footer__wrp pt-65 pb-65 bor-top bor-bottom">
+      <div class="row g-4">
+
+        <!-- Column 1 -->
+        <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-duration="1.1s" data-wow-delay=".1s">
+          <div class="footer__item">
+            <h4 class="footer-title">{{ section.settings.col1_title }}</h4>
+            <ul>
+              <li><a href="{{ section.settings.col1_link1_url | default: '#' }}"><span></span>{{ section.settings.col1_link1_text }}</a></li>
+              <li><a href="{{ section.settings.col1_link2_url | default: '#' }}"><span></span>{{ section.settings.col1_link2_text }}</a></li>
+              <li><a href="{{ section.settings.col1_link3_url | default: '#' }}"><span></span>{{ section.settings.col1_link3_text }}</a></li>
+              <li><a href="{{ section.settings.col1_link4_url | default: '#' }}"><span></span>{{ section.settings.col1_link4_text }}</a></li>
+              <li><a href="{{ section.settings.col1_link5_url | default: '#' }}"><span></span>{{ section.settings.col1_link5_text }}</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-duration="1.2s" data-wow-delay=".2s">
+          <div class="footer__item">
+            <h4 class="footer-title">{{ section.settings.col2_title }}</h4>
+            <ul>
+              <li><a href="{{ section.settings.col2_link1_url | default: '#' }}"><span></span>{{ section.settings.col2_link1_text }}</a></li>
+              <li><a href="{{ section.settings.col2_link2_url | default: '#' }}"><span></span>{{ section.settings.col2_link2_text }}</a></li>
+              <li><a href="{{ section.settings.col2_link3_url | default: '#' }}"><span></span>{{ section.settings.col2_link3_text }}</a></li>
+              <li><a href="{{ section.settings.col2_link4_url | default: '#' }}"><span></span>{{ section.settings.col2_link4_text }}</a></li>
+              <li><a href="{{ section.settings.col2_link5_url | default: '#' }}"><span></span>{{ section.settings.col2_link5_text }}</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-duration="1.3s" data-wow-delay=".3s">
+          <div class="footer__item">
+            <h4 class="footer-title">{{ section.settings.col3_title }}</h4>
+            <ul>
+              <li><a href="{{ section.settings.col3_link1_url | default: '#' }}"><span></span>{{ section.settings.col3_link1_text }}</a></li>
+              <li><a href="{{ section.settings.col3_link2_url | default: '#' }}"><span></span>{{ section.settings.col3_link2_text }}</a></li>
+              <li><a href="{{ section.settings.col3_link3_url | default: '#' }}"><span></span>{{ section.settings.col3_link3_text }}</a></li>
+              <li><a href="{{ section.settings.col3_link4_url | default: '#' }}"><span></span>{{ section.settings.col3_link4_text }}</a></li>
+              <li><a href="{{ section.settings.col3_link5_url | default: '#' }}"><span></span>{{ section.settings.col3_link5_text }}</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Column 4 Newsletter -->
+        <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-duration="1.4s" data-wow-delay=".4s">
+          <div class="footer__item newsletter">
+            <h4 class="footer-title">{{ section.settings.col4_title }}</h4>
+            <div class="subscribe">
+              <input type="email" placeholder="{{ section.settings.newsletter_placeholder }}">
+              <button><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+            <div class="social-icon mt-40">
+              {% if section.settings.facebook_url %}
+              <a href="{{ section.settings.facebook_url }}"><i class="fa-brands fa-facebook-f"></i></a>
+              {% endif %}
+              {% if section.settings.twitter_url %}
+              <a href="{{ section.settings.twitter_url }}"><i class="fa-brands fa-twitter"></i></a>
+              {% endif %}
+              {% if section.settings.linkedin_url %}
+              <a href="{{ section.settings.linkedin_url }}"><i class="fa-brands fa-linkedin-in"></i></a>
+              {% endif %}
+              {% if section.settings.youtube_url %}
+              <a href="{{ section.settings.youtube_url }}"><i class="fa-brands fa-youtube"></i></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer__copy-text pt-50 pb-50">
+      {% if section.settings.logo %}
+      <a href="{{ routes.root_url }}" class="logo d-block">
+        <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="logo">
+      </a>
+      {% endif %}
+      <p>&copy; {{ section.settings.copyright_text }}</p>
+      {% if section.settings.payment_icon %}
+      <a href="#0" class="payment d-block image">
+        <img src="{{ section.settings.payment_icon | image_url: width: 300 }}" alt="icon">
+      </a>
+      {% endif %}
+    </div>
+
+  </div>
+</footer>

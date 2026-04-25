@@ -1,0 +1,761 @@
+{% comment %} <link href="https://fonts.cdnfonts.com/css/sf-pro-rounded" rel="stylesheet"> {% endcomment %}
+<script src="{{ 'glytch-cart-drawer.js' | asset_url }}" defer></script>
+
+{% style %}
+        .nav-item {
+          position: relative;
+        }
+
+        .nav-link-wrapper {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .submenu-toggle {
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          /* color: #fff; */
+        }
+        .submenu-toggle img {
+          filter: brightness(0) invert(1);
+        }
+
+        .arrow {
+          width: 20px;
+          height: 20px;
+        }
+
+        .arrow-up {
+          display: none;
+        }
+
+        /* Submenu */
+        .submenu {
+          display: none ;
+          position: absolute;
+          top: calc(100% + 10px);
+          left: 0;
+          min-width: 200px;
+
+          background: {{ section.settings.bg_color }};
+          border-radius: 14px;
+          padding: 15px 20px;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+
+          list-style: none;
+          margin: 0;
+
+        }
+
+        .nav-item.active > .submenu {
+          display: block ;
+        }
+
+        .nav-item.active .arrow-down {
+          display: none;
+        }
+
+        .nav-item.active .arrow-up {
+          display: block;
+        }
+
+        .submenu li {
+          margin-bottom: 10px;
+        }
+
+        .submenu li:last-child {
+          margin-bottom: 0;
+        }
+
+        .submenu a {
+          font-size: 16px;
+        }
+
+
+          .custom-header-wrapper {
+            display:flex;
+            position:fixed;
+            justify-content:center;
+            top: 20px!important;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 15px;
+            
+
+            /* transition: transform 0.35s ease; */
+            /* width: 100%;
+            display: flex;
+            justify-content: center; */
+          }
+
+          .header-container {
+            height: 100px;
+            background:#000;
+            position: relative;
+            width: 100%;
+            max-width: 1350px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* gap: 112px; */
+            padding: 20px 41px;
+            margin: 0;
+            border: 2px solid transparent;
+            background: 
+  linear-gradient(#000, #000) padding-box,
+  linear-gradient(90deg, 
+    #ff3c00, 
+    #ff7a00, 
+    #ffd200, 
+    #00cfff, 
+    #007bff
+  ) border-box;
+            border-radius:30px;
+            /* box-shadow: 0 4px 10px rgba(0,0,0,0.1); */
+          }
+
+          .header-logo img {
+            width: 300px;
+            /* max-height: 50px; */
+            display: block;
+            margin-top:30px;
+          }
+          .header-logo{
+            max-width:43%;
+            order:2;
+          }
+
+          .header-nav {
+            /* margin-left: 60px; */
+            max-width:23%;
+          }
+          .header-icons{
+            max-width:43%;
+          }
+
+          .header-nav > ul {
+            list-style: none;
+            display: flex;
+            /* gap: 40px; */
+            gap: 36px;
+            margin: 0;
+            padding: 0;
+          }
+
+          .header-nav a {
+            
+            text-decoration: none;
+            color: {{ section.settings.text_color }};
+            font-weight: 400;
+            font-size: 20px;
+            transition: opacity 0.3s;
+          }
+
+          /* .header-nav a:hover {
+            opacity: 0.7;
+          } */
+
+          .header-icons {
+            display: flex;
+            /* gap: 32px; */
+            gap: 20px;
+            order:3;
+          }
+
+          .header-icons svg {
+        background:#00bfff;
+        padding:11px;
+        border-radius:100px;
+        width:40px;
+        height:40px;
+          }
+
+          .header-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+          }
+
+          .header-hamburger {
+            display: none;
+            /* width: 30px; */
+          }
+
+          .header-hamburger svg {
+           /* width: 30px; */
+          }
+
+          .header-close-icon {
+            display: none;
+          }
+
+          .header__search  .header__icon {
+            display: none;
+          }
+
+          /* This Css written by Kishan */
+          .cart-icon2{
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 2px;
+          }
+
+  .cart-count{
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background:rgb(253, 248, 248);
+    color: #8e1717;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px !important;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+
+          /* ===============================
+       SEARCH POPUP – FULL WIDTH TOP
+       =============================== */
+
+    /* details wrapper */
+    .header__search details[open] {
+      position: fixed;
+      height: 145px;
+      inset: 0; /* top:0 right:0 bottom:0 left:0 */
+      /* z-index: 2000; */
+    }
+
+    /* modal background */
+    .header__search .search-modal {
+      align-items: flex-start !important;
+      /* background-color: #8e1717; */
+    }
+
+    /* actual search container */
+    .header__search .search-modal__content {
+      width: 100vw !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 20px 24px !important;
+
+      /* border-radius: 8px !important; remove rounded */
+      top: 0 !important;
+    }
+    /* .search-modal__form{border:1px solid #8e1717!important;border-radius:8px;} */
+    .field:after {
+      border-radius: 8px;
+      border:1px solid #8e1717;
+      box-shadow: none;
+    }
+    .field:before {
+      position: unset;
+    }
+    .field:hover::before {
+      box-shadow: none;
+      border: none;
+      outline: none;
+    }
+    .field:hover::after {
+      box-shadow: none;
+      border: none;
+      outline: none;
+    }
+    .field__input:focus {
+      border-radius: 8px !important;
+      /* border-color: #8e1717 !important; */
+      border:2px solid #8e1717 !important;
+      box-shadow: none;
+      /* outline: none; */
+    }
+
+    .field__input:focus-visible {
+      /* border:1px solid #8e1717 !important; */
+    }
+    .field .header__search:hover {
+      border: 10px solid #8e1717;
+    }
+
+    /* input full width */
+    .header__search input[type="search"] {
+      width: 100%;
+      border-radius: 0;
+      border:none;
+    }
+    .reset__button {
+      margin-right: 40px;
+    }
+    .modal__close-button.link .svg-wrapper {
+      width: 25px;
+      height: 25px;
+    }
+    .icon-close circle {
+    /* stroke: none !important; */
+    stroke-opacity: 0;
+  }
+  .field:hover.field:after{
+    box-shadow: none !important;
+    border: 1px solid #8e1717;
+    border-radius: 8px;
+  }
+
+    body.search-open {
+      overflow: hidden;
+    }
+
+    /* Remove search modal from header flex flow */
+    /* .header-container {
+      position: relative;
+    } */
+
+    .header__search {
+      position: absolute;
+      right: 0;
+      top: 0;
+      flex: 0 0 auto;
+    }
+
+    .search-modal__close-button {
+      position: unset;
+    }
+
+    .custom-search-trigger {
+      cursor: pointer;
+    }
+
+    .field__label, .customer .field label {
+     
+      color: #212121;
+    }
+    .field__input, .select__select, .customer .field input, .customer select {
+   
+      color: #212121;
+    }
+    .predictive-search__item-heading, .predictive-search__item--term {
+ 
+      font-size: 1.6rem;
+      color: #212121;
+    }
+
+
+
+          /* .header-spacer {
+        height: calc(34px + 92px);
+      } */
+
+
+          .custom-header-wrapper.scrolled {
+            top: 0px!important;
+            /* transform: translateY(-36px); */
+          }
+
+          @media (max-width: 1200px) {
+            .header-container {
+              padding: 20px 25px;
+              height: 87px;
+            }
+            .header-logo img {
+              max-width: 130px;
+            }
+            .header-icons img {
+              max-width: 20px;
+            }
+            .header-nav > ul {
+              gap: 30px;
+            }
+            .header-icons {
+              gap: 20px;
+            }
+            .header-nav a {
+              font-size: 18px;
+            }
+          }
+
+          @media (max-width: 1024px) {
+            .header-hamburger-icon {
+              /* display: flex; */
+            }
+            .header-nav {
+             /* display: none; */
+            }
+            .header-nav > ul {
+              gap: 28px;
+            }
+            .header-nav a {
+              font-size: 16px;
+            }
+            .header-logo img {
+              max-width: 155px;
+            }
+          }
+
+          @media (max-width: 950px) {
+            .header-hamburger {
+              display: flex;
+              max-width: 132px;
+              width: 100%;
+            }
+            .header-nav {
+             display: none;
+            }
+          }
+
+          @media (max-width: 600px) {
+            .header-hamburger {
+              max-width: 62px;
+            }
+            .header-account {
+              display: none;
+            }
+            .header-icon{width:16px;}
+            .header-logo img {
+              max-width: 100px;
+              width: 100%;
+            }
+            .header-container{height:65px;}
+              .custom-search-trigger {
+                width:18px!important;}
+                .cart-icon2{width: 22px;
+            height: 48px;}
+             .cart-count{top: 0px;right: -10px;}
+          }
+
+          @media (max-width: 375px) {
+            .header-hamburger {
+              width: 18px;
+            }
+            .header-logo img {
+              max-width: 125px;
+            }
+            .header-icons {
+              gap: 15px;
+            }
+          }
+          /* @media screen and (max-width: 990px) {
+            .search-modal__close-button {
+            position: initial;
+            margin-left: .5rem;
+          } */
+    }
+{% endstyle %}
+
+<div class="custom-header-wrapper">
+  <header class="header-container">
+    <div class="header-hamburger">
+      {% if section.settings.hamburger_icon != blank %}
+        <div href="javascript:void(0)" class="header-icon header-hamburger-icon" id="drawerOpen">
+          {{- 'hamburger.svg' | inline_asset_content -}}
+        </div>
+
+        <div href="javascript:void(0)" class="header-icon header-close-icon" id="drawerCloseIcon">
+          {{- 'hamburger-close.svg' | inline_asset_content -}}
+        </div>
+
+        {% comment %} {% render 'glytch-header-drawer' %} {% endcomment %}
+        {% render 'glytch-header-drawer', menu: linklists[section.settings.menu] %}
+      {% endif %}
+    </div>
+
+     <div class="header-logo">
+      <a href="/">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}">
+        {% else %}
+          <h2 style="color: white; margin:0;">{{ shop.name }}</h2>
+        {% endif %}
+      </a>
+    </div>
+
+    <nav class="header-nav">
+      <ul>
+        {% comment %}
+          {% for link in linklists[section.settings.menu].links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        {% endcomment %}
+
+        {% for link in linklists[section.settings.menu].links %}
+          <li class="nav-item {% if link.links != blank %}has-submenu{% endif %}">
+            <div class="nav-link-wrapper">
+              <a href="{{ link.url }}">{{ link.title }}</a>
+
+              {% if link.links != blank %}
+                <span class="submenu-toggle">
+                  <img src="{{ 'angle-down-solid-full.svg' | asset_url }}" class="arrow arrow-down" alt="open">
+                  <img src="{{ 'angle-up-solid-full.svg' | asset_url }}" class="arrow arrow-up" alt="close">
+                </span>
+              {% endif %}
+            </div>
+
+            {% if link.links != blank %}
+              <ul class="submenu">
+                {% for sublink in link.links %}
+                  <li>
+                    <a href="{{ sublink.url }}">{{ sublink.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      {% if section.settings.search_icon != blank %}
+        <div
+          type="button"
+          class="header-icon custom-search-trigger"
+          aria-label="Search"
+        >
+          {{- 'search-icon.svg' | inline_asset_content -}}
+        </div>
+      {% endif %}
+
+      {% if section.settings.account_icon != blank %}
+        <a href="/account" class="header-icon header-account">
+          {{- 'account-icon.svg' | inline_asset_content -}}
+        </a>
+      {% endif %}
+
+      {% if section.settings.cart_icon != blank %}
+        <a
+          href="{{ routes.cart_url }}"
+          class="header-icon header__icon header__icon--cart cart-icon2"
+          id="glytch-cart-icon-bubble"
+          aria-label="Cart"
+        >
+          {{- 'Shopping_cart.svg' | inline_asset_content -}}
+
+          {% comment %} {% if cart.item_count != 0 %}
+            <span class="cart-count">{{ cart.item_count }}</span>
+          {% endif %} {% endcomment %}
+           <span class="cart-count" style="display:none;">0</span>
+        </a>
+      {% endif %}
+    </div>
+    {% render 'header-search', input_id: 'Search-In-Modal' %}
+  </header>
+</div>
+
+{% schema %}
+{
+  "name": "Glytch Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "search_icon",
+      "label": "Search Icon (SVG / PNG)"
+    },
+    {
+      "type": "image_picker",
+      "id": "account_icon",
+      "label": "Account Icon (SVG / PNG)"
+    },
+    {
+      "type": "image_picker",
+      "id": "cart_icon",
+      "label": "Cart Icon (SVG / PNG)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hamburger_icon",
+      "label": "Hamburger Menu Icon (SVG / PNG)"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Select Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#8B1A1A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Glytch Header"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const navItems = document.querySelectorAll('.nav-item.has-submenu');
+
+      navItems.forEach((item) => {
+        const toggle = item.querySelector('.submenu-toggle');
+        const link = item.querySelector('.nav-link-wrapper > a');
+
+        /* Icon click */
+        toggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleSubmenu(item);
+        });
+
+        /* Text click */
+        link.addEventListener('click', function (e) {
+          e.preventDefault(); // stop navigation
+          e.stopPropagation();
+          toggleSubmenu(item);
+        });
+
+        /* shared function */
+        function toggleSubmenu(item) {
+          const isActive = item.classList.contains('active');
+
+          navItems.forEach((i) => i.classList.remove('active'));
+
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        }
+      });
+
+      // Outside click close
+      document.addEventListener('click', function () {
+        navItems.forEach((i) => i.classList.remove('active'));
+      });
+
+      const openBtn = document.getElementById('drawerOpen');
+      const closeIcon = document.getElementById('drawerCloseIcon');
+      const drawer = document.getElementById('customDrawer');
+
+      if (openBtn && closeIcon && drawer) {
+        openBtn.addEventListener('click', function () {
+          drawer.classList.add('active');
+          openBtn.style.display = 'none';
+          closeIcon.style.display = 'flex';
+        });
+
+        closeIcon.addEventListener('click', function () {
+          drawer.classList.remove('active');
+          closeIcon.style.display = 'none';
+          openBtn.style.display = 'flex';
+        });
+      }
+
+      const customSearchBtn = document.querySelector('.custom-search-trigger');
+      const searchDetails = document.querySelector('.header__search details');
+
+      {% comment %} if (!customSearchBtn || !searchDetails) return; {% endcomment %}
+      if (customSearchBtn && searchDetails) {
+      /* OPEN SEARCH */
+      customSearchBtn.addEventListener('click', function () {
+        searchDetails.setAttribute('open', 'open');
+
+        // 🔒 SCROLL LOCK
+        document.body.classList.add('search-open');
+
+        // focus input
+        const input = searchDetails.querySelector('input[type="search"]');
+        if (input) {
+          setTimeout(() => input.focus(), 50);
+        }
+      });
+
+      /* CLOSE SEARCH (X button / ESC / outside click) */
+      searchDetails.addEventListener('toggle', function () {
+        if (!searchDetails.hasAttribute('open')) {
+          // 🔓 SCROLL UNLOCK
+          document.body.classList.remove('search-open');
+        }
+      });
+    }
+
+     // scroll header js
+     {% comment %} const headerWrapper = document.querySelector('.custom-header-wrapper');
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 10) {
+          headerWrapper.classList.add('scrolled');
+        } else {
+          headerWrapper.classList.remove('scrolled');
+        }
+      });
+
+      // announcement bar detect
+function updateHeaderPosition() {
+  const header = document.querySelector('.custom-header-wrapper');
+  const bar = document.querySelector('.announcement-bar-section');
+
+  if (!header) return;
+
+  if (bar && bar.offsetParent !== null && bar.getBoundingClientRect().height > 0) {
+    header.style.top = bar.getBoundingClientRect().height + 'px';
+  } else {
+    header.style.top = '18px';
+  }
+}
+
+updateHeaderPosition();
+window.addEventListener('resize', updateHeaderPosition);
+
+// Customizer live preview support
+if (window.Shopify && window.Shopify.designMode) {
+  document.addEventListener('shopify:section:load', updateHeaderPosition);
+  document.addEventListener('shopify:section:unload', updateHeaderPosition);
+  document.addEventListener('shopify:section:hide', updateHeaderPosition);
+  document.addEventListener('shopify:section:show', updateHeaderPosition);
+} {% endcomment %}
+
+// Combined scroll + announcement bar position
+function updateHeaderPosition() {
+  const header = document.querySelector('.custom-header-wrapper');
+  const bar = document.querySelector('.announcement-bar-section');
+
+  if (!header) return;
+
+  const barVisible = bar && bar.offsetParent !== null && bar.getBoundingClientRect().height > 0;
+  const barHeight = barVisible ? bar.getBoundingClientRect().height : 0;
+
+  if (window.scrollY > 10) {
+    header.style.top = '18px';
+  } else {
+    {% comment %} header.style.top = barVisible ? barHeight + 'px' : '18px'; {% endcomment %}
+    header.style.top = barVisible ? (barHeight + 15) + 'px' : '18px';
+  }
+}
+
+updateHeaderPosition();
+window.addEventListener('scroll', updateHeaderPosition);
+window.addEventListener('resize', updateHeaderPosition);
+
+// Customizer live preview support
+if (window.Shopify && window.Shopify.designMode) {
+  document.addEventListener('shopify:section:load', updateHeaderPosition);
+  document.addEventListener('shopify:section:unload', updateHeaderPosition);
+  document.addEventListener('shopify:section:hide', updateHeaderPosition);
+  document.addEventListener('shopify:section:show', updateHeaderPosition);
+}
+
+  });
+</script>

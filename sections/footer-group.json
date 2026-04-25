@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer2_7xmGb7": {
+      "type": "footer2",
+      "name": "Footer",
+      "settings": {
+        "bg_image": "shopify://shop_images/footer-bg.jpg",
+        "logo": "shopify://shop_images/WhatsApp_Image_2026-04-18_at_14.03.26-Photoroom-1.png",
+        "copyright_text": "Copyright 2023 All Rights Reserved",
+        "col1_title": "Customer Service",
+        "col1_link1_text": "Help Portal",
+        "col1_link1_url": "",
+        "col1_link2_text": "Contact Us",
+        "col1_link2_url": "",
+        "col1_link3_text": "Delivery Information",
+        "col1_link3_url": "",
+        "col1_link4_text": "Click and Collect",
+        "col1_link4_url": "",
+        "col1_link5_text": "Refunds and Returns",
+        "col1_link5_url": "",
+        "col2_title": "Get to Know Us",
+        "col2_link1_text": "About Us",
+        "col2_link1_url": "",
+        "col2_link2_text": "News & Blog",
+        "col2_link2_url": "",
+        "col2_link3_text": "Careers",
+        "col2_link3_url": "",
+        "col2_link4_text": "Investors",
+        "col2_link4_url": "",
+        "col2_link5_text": "Contact Us",
+        "col2_link5_url": "",
+        "col3_title": "vapes new collections",
+        "col3_link1_text": "E-Cigarettes",
+        "col3_link1_url": "",
+        "col3_link2_text": "Vape Pens",
+        "col3_link2_url": "",
+        "col3_link3_text": "Pod Systems",
+        "col3_link3_url": "",
+        "col3_link4_text": "Disposable Vapes",
+        "col3_link4_url": "",
+        "col3_link5_text": "Nicotine Salt Devices",
+        "col3_link5_url": "",
+        "col4_title": "get newsletter",
+        "newsletter_placeholder": "Your Email",
+        "facebook_url": "",
+        "twitter_url": "",
+        "linkedin_url": "",
+        "youtube_url": ""
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "footer2_7xmGb7",
+    "footer"
+  ]
+}

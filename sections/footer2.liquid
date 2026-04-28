@@ -10,13 +10,14 @@
     {
       "type": "image_picker",
       "id": "logo",
+      
       "label": "Footer Logo"
     },
     {
       "type": "text",
       "id": "copyright_text",
       "label": "Copyright Text",
-      "default": "Copyright 2023  All Rights Reserved"
+      "default": "Copyright 2024  All Rights Reserved"
     },
     {
       "type": "image_picker",
@@ -342,7 +343,7 @@
     <div class="footer__copy-text pt-50 pb-50">
       {% if section.settings.logo %}
       <a href="{{ routes.root_url }}" class="logo d-block">
-        <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="logo">
+       <img src="{{ section.settings.logo | image_url: width: 1500 }}" alt="logo">
       </a>
       {% endif %}
       <p>&copy; {{ section.settings.copyright_text }}</p>

@@ -28,7 +28,14 @@
     "contactform_gq3TRr": {
       "type": "contactform",
       "name": "Contact Section",
-      "settings": {}
+      "settings": {
+        "heading": "",
+        "subtext": "",
+        "address": "",
+        "map_link": "",
+        "phone": "",
+        "email": ""
+      }
     }
   },
   "order": [

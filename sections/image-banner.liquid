@@ -133,6 +133,12 @@
     position: relative;
     z-index: 1;
   }
+  .gradient-color{
+background: linear-gradient(90deg, #FF4500 0%, #FF8C00 50%, #FFD700 100%);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+  }
 </style>
 
 <section class="banner-two">
@@ -186,7 +192,7 @@
 
               <h1 data-animation="fadeInUp" data-delay="1.3s">
   {{ block.settings.heading_normal }} <br>
-  <span class="primary-color">{{ block.settings.heading_highlight }}</span>
+  <span class="gradient-color">{{ block.settings.heading_highlight }}</span>
 </h1>
 
             <p class="mt-40" data-animation="fadeInUp" data-delay="1.5s" style="color: #ffffff;">

@@ -9,209 +9,39 @@
       "default": "latest arrival products"
     },
     {
-      "type": "text",
-      "id": "tab1_label",
-      "label": "Tab 1 Label",
-      "default": "latest item"
+      "type": "range",
+      "id": "product_limit",
+      "label": "Number of Products to Display",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 6
     },
     {
-      "type": "text",
-      "id": "tab2_label",
-      "label": "Tab 2 Label",
-      "default": "top ratting"
+      "type": "collection",
+      "id": "collection_1",
+      "label": "Tab 1 - Select Collection"
     },
     {
-      "type": "text",
-      "id": "tab3_label",
-      "label": "Tab 3 Label",
-      "default": "featured products"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "latest_product",
-      "name": "Latest Item Product",
-      "settings": [
-        {
-          "type": "product",
-          "id": "product",
-          "label": "Select Product"
-        },
-        {
-          "type": "image_picker",
-          "id": "front_image",
-          "label": "Front Image"
-        },
-        {
-          "type": "image_picker",
-          "id": "back_image",
-          "label": "Back Image"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Product Title",
-          "default": "Product Name"
-        },
-        {
-          "type": "text",
-          "id": "old_price",
-          "label": "Old Price",
-          "default": "$74.50"
-        },
-        {
-          "type": "text",
-          "id": "new_price",
-          "label": "New Price",
-          "default": "$49.50"
-        },
-        {
-          "type": "range",
-          "id": "stars",
-          "label": "Star Rating",
-          "min": 1,
-          "max": 5,
-          "step": 1,
-          "default": 5
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Product Link"
-        }
-      ]
+      "type": "collection",
+      "id": "collection_2",
+      "label": "Tab 2 - Select Collection"
     },
     {
-      "type": "toprated_product",
-      "name": "Top Rated Product",
-      "settings": [
-        {
-          "type": "product",
-          "id": "product",
-          "label": "Select Product"
-        },
-        {
-          "type": "image_picker",
-          "id": "front_image",
-          "label": "Front Image"
-        },
-        {
-          "type": "image_picker",
-          "id": "back_image",
-          "label": "Back Image"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Product Title",
-          "default": "Product Name"
-        },
-        {
-          "type": "text",
-          "id": "old_price",
-          "label": "Old Price",
-          "default": "$74.50"
-        },
-        {
-          "type": "text",
-          "id": "new_price",
-          "label": "New Price",
-          "default": "$49.50"
-        },
-        {
-          "type": "range",
-          "id": "stars",
-          "label": "Star Rating",
-          "min": 1,
-          "max": 5,
-          "step": 1,
-          "default": 5
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Product Link"
-        }
-      ]
-    },
-    {
-      "type": "featured_product",
-      "name": "Featured Product",
-      "settings": [
-        {
-          "type": "product",
-          "id": "product",
-          "label": "Select Product"
-        },
-        {
-          "type": "image_picker",
-          "id": "front_image",
-          "label": "Front Image"
-        },
-        {
-          "type": "image_picker",
-          "id": "back_image",
-          "label": "Back Image"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Product Title",
-          "default": "Product Name"
-        },
-        {
-          "type": "text",
-          "id": "old_price",
-          "label": "Old Price",
-          "default": "$74.50"
-        },
-        {
-          "type": "text",
-          "id": "new_price",
-          "label": "New Price",
-          "default": "$49.50"
-        },
-        {
-          "type": "range",
-          "id": "stars",
-          "label": "Star Rating",
-          "min": 1,
-          "max": 5,
-          "step": 1,
-          "default": 5
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Product Link"
-        }
-      ]
+      "type": "collection",
+      "id": "collection_3",
+      "label": "Tab 3 - Select Collection"
     }
   ],
   "presets": [
     {
-      "name": "Product Tabs Section",
-      "blocks": [
-        { "type": "latest_product" },
-        { "type": "latest_product" },
-        { "type": "toprated_product" },
-        { "type": "toprated_product" },
-        { "type": "featured_product" },
-        { "type": "featured_product" }
-      ]
+      "name": "Product Tabs Section"
     }
   ]
 }
 {% endschema %}
 
-{% comment %} Star Rating Snippet {% endcomment %}
-{% capture star_html %}
-  {% for i in (1..5) %}
-    <i class="fa-solid fa-star"></i>
-  {% endfor %}
-{% endcapture %}
-
-<section class="product-area pt-130 pb-130 mt-130">
+<section class="product-area pt-130 pb-130 mt-40">
   <div class="container">
     <div class="product__wrp pb-30 mb-65 bor-bottom d-flex flex-wrap align-items-center justify-content-xl-between justify-content-center">
 
@@ -221,143 +51,165 @@
       </div>
 
       <ul class="nav nav-pills mt-4 mt-xl-0">
-        <li class="nav-item wow fadeInUp" data-wow-delay=".1s">
-          <a href="#latest-item-{{ section.id }}" data-bs-toggle="tab" class="nav-link px-4 active" >
-            {{ section.settings.tab1_label }}
-          </a>
-        </li>
-        <li class="nav-item wow fadeInUp" data-wow-delay=".2s">
-          <a href="#top-ratting-{{ section.id }}" data-bs-toggle="tab" class="nav-link px-4 bor-left bor-right">
-            {{ section.settings.tab2_label }}
-          </a>
-        </li>
-        <li class="nav-item wow fadeInUp" data-wow-delay=".3s">
-          <a href="#featured-products-{{ section.id }}" data-bs-toggle="tab" class="nav-link ps-4">
-            {{ section.settings.tab3_label }}
-          </a>
-        </li>
-      </ul>
 
+        {%- assign collection_1 = collections[section.settings.collection_1] -%}
+        {%- assign collection_2 = collections[section.settings.collection_2] -%}
+        {%- assign collection_3 = collections[section.settings.collection_3] -%}
+
+        {%- if collection_1 -%}
+        <li class="nav-item wow fadeInUp" data-wow-delay=".1s">
+          <a href="#tab1-{{ section.id }}" data-bs-toggle="tab" class="nav-link px-4 active">
+            {{ collection_1.title }}
+          </a>
+        </li>
+        {%- endif -%}
+
+        {%- if collection_2 -%}
+        <li class="nav-item wow fadeInUp" data-wow-delay=".2s">
+          <a href="#tab2-{{ section.id }}" data-bs-toggle="tab" class="nav-link px-4 bor-left bor-right">
+            {{ collection_2.title }}
+          </a>
+        </li>
+        {%- endif -%}
+
+        {%- if collection_3 -%}
+        <li class="nav-item wow fadeInUp" data-wow-delay=".3s">
+          <a href="#tab3-{{ section.id }}" data-bs-toggle="tab" class="nav-link ps-4">
+            {{ collection_3.title }}
+          </a>
+        </li>
+        {%- endif -%}
+
+      </ul>
     </div>
 
     <div class="tab-content">
 
-      <!-- Tab 1: Latest Item -->
-      <div id="latest-item-{{ section.id }}" class="tab-pane fade show active">
+      <!-- Tab 1 -->
+      {%- if collection_1 -%}
+      <div id="tab1-{{ section.id }}" class="tab-pane fade show active">
         <div class="row g-4">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'latest_product' -%}
-            <div class="col-xxl-3 col-xl-4 col-md-6" {{ block.shopify_attributes }}>
+          {%- for product in collection_1.products limit: section.settings.product_limit -%}
+            <div class="col-xxl-3 col-xl-4 col-md-6">
               <div class="product__item bor">
-                
-                <a href="{{ block.settings.link | default: '#' }}" class="product__image pt-20 d-block">
-                  {%- if block.settings.front_image -%}
-                    <img class="font-image" src="{{ block.settings.front_image | image_url: width: 400 }}" alt="{{ block.settings.title }}">
+                <a href="{{ product.url }}" class="product__image pt-20 d-block">
+                  {%- if product.featured_image -%}
+                    <img class="font-image" src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}">
                   {%- endif -%}
-                  {%- if block.settings.back_image -%}
-                    <img class="back-image" src="{{ block.settings.back_image | image_url: width: 400 }}" alt="{{ block.settings.title }}">
+                  {%- if product.images[1] -%}
+                    <img class="back-image" src="{{ product.images[1] | image_url: width: 400 }}" alt="{{ product.title }}">
                   {%- endif -%}
                 </a>
                 <div class="product__content">
                   <h4 class="mb-15">
-                    <a class="primary-hover" style="color: #000000; href="{{ block.settings.link | default: '#' }}" >{{ block.settings.title }}</a>
+                    <a class="primary-hover" style="color: #000000;" href="{{ product.url }}">{{ product.title }}</a>
                   </h4>
-                  <del>{{ block.settings.old_price }}</del>
-                  <span class="primary-color ml-10">{{ block.settings.new_price }}</span>
+                  {%- if product.compare_at_price -%}
+                    <del>{{ product.compare_at_price | money }}</del>
+                  {%- endif -%}
+                  <span class="primary-color ml-10">{{ product.price | money }}</span>
                   <div class="star mt-20">
-                    {%- for i in (1..block.settings.stars) -%}
-                      <i class="fa-solid fa-star"></i>
-                    {%- endfor -%}
+                    {%- if product.metafields.custom.rating -%}
+                      {%- for i in (1..product.metafields.custom.rating) -%}<i class="fa-solid fa-star"></i>{%- endfor -%}
+                    {%- else -%}
+                      {%- for i in (1..5) -%}<i class="fa-solid fa-star"></i>{%- endfor -%}
+                    {%- endif -%}
                   </div>
                 </div>
-                <a class="product__cart d-block bor-top" href="{{ block.settings.link | default: '#' }}">
-                  <i class="fa-solid fa-cart-shopping primary-color me-1"  style=" font-size:16px"></i>
-                  <span  style="color: #000000; font-size:16px" >Add to cart</span>
+                <a class="product__cart d-block bor-top" href="{{ product.url }}">
+                  <i class="fa-solid fa-cart-shopping primary-color me-1" style="font-size:16px"></i>
+                  <span style="color: #000000; font-size:16px">Add to cart</span>
                 </a>
               </div>
             </div>
-            {%- endif -%}
           {%- endfor -%}
         </div>
       </div>
+      {%- endif -%}
 
-      <!-- Tab 2: Top Ratting -->
-      <div id="top-ratting-{{ section.id }}" class="tab-pane fade">
+      <!-- Tab 2 -->
+      {%- if collection_2 -%}
+      <div id="tab2-{{ section.id }}" class="tab-pane fade">
         <div class="row g-4">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'toprated_product' -%}
-            <div class="col-xxl-3 col-xl-4 col-md-6" {{ block.shopify_attributes }}>
+          {%- for product in collection_2.products limit: section.settings.product_limit -%}
+            <div class="col-xxl-3 col-xl-4 col-md-6">
               <div class="product__item bor">
-               
-                <a href="{{ block.settings.link | default: '#' }}" class="product__image pt-20 d-block">
-                  {%- if block.settings.front_image -%}
-                    <img class="font-image" src="{{ block.settings.front_image | image_url: width: 400 }}" alt="{{ block.settings.title }}">
+                <a href="{{ product.url }}" class="product__image pt-20 d-block">
+                  {%- if product.featured_image -%}
+                    <img class="font-image" src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}">
                   {%- endif -%}
-                  {%- if block.settings.back_image -%}
-                    <img class="back-image" src="{{ block.settings.back_image | image_url: width: 400 }}" alt="{{ block.settings.title }}">
+                  {%- if product.images[1] -%}
+                    <img class="back-image" src="{{ product.images[1] | image_url: width: 400 }}" alt="{{ product.title }}">
                   {%- endif -%}
                 </a>
                 <div class="product__content">
                   <h4 class="mb-15">
-                    <a class="primary-hover" style="color: #000000; href="{{ block.settings.link | default: '#' }}">{{ block.settings.title }}</a>
+                    <a class="primary-hover" style="color: #000000;" href="{{ product.url }}">{{ product.title }}</a>
                   </h4>
-                  <del>{{ block.settings.old_price }}</del>
-                  <span class="primary-color ml-10">{{ block.settings.new_price }}</span>
+                  {%- if product.compare_at_price -%}
+                    <del>{{ product.compare_at_price | money }}</del>
+                  {%- endif -%}
+                  <span class="primary-color ml-10">{{ product.price | money }}</span>
                   <div class="star mt-20">
-                    {%- for i in (1..block.settings.stars) -%}
-                      <i class="fa-solid fa-star"></i>
-                    {%- endfor -%}
+                    {%- if product.metafields.custom.rating -%}
+                      {%- for i in (1..product.metafields.custom.rating) -%}<i class="fa-solid fa-star"></i>{%- endfor -%}
+                    {%- else -%}
+                      {%- for i in (1..5) -%}<i class="fa-solid fa-star"></i>{%- endfor -%}
+                    {%- endif -%}
                   </div>
                 </div>
-                <a class="product__cart d-block bor-top" href="{{ block.settings.link | default: '#' }}">
-                  <i class="fa-solid fa-cart-shopping primary-color me-1"  style=" font-size:16px"></i>
-                      <span  style="color: #000000; font-size:16px" >Add to cart</span>
+                <a class="product__cart d-block bor-top" href="{{ product.url }}">
+                  <i class="fa-solid fa-cart-shopping primary-color me-1" style="font-size:16px"></i>
+                  <span style="color: #000000; font-size:16px">Add to cart</span>
                 </a>
               </div>
             </div>
-            {%- endif -%}
           {%- endfor -%}
         </div>
       </div>
+      {%- endif -%}
 
-      <!-- Tab 3: Featured Products -->
-      <div id="featured-products-{{ section.id }}" class="tab-pane fade">
+      <!-- Tab 3 -->
+      {%- if collection_3 -%}
+      <div id="tab3-{{ section.id }}" class="tab-pane fade">
         <div class="row g-4">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'featured_product' -%}
-            <div class="col-xxl-3 col-xl-4 col-md-6" {{ block.shopify_attributes }}>
+          {%- for product in collection_3.products limit: section.settings.product_limit -%}
+            <div class="col-xxl-3 col-xl-4 col-md-6">
               <div class="product__item bor">
-         
-                <a href="{{ block.settings.link | default: '#' }}" class="product__image pt-20 d-block">
-                  {%- if block.settings.front_image -%}
-                    <img class="font-image" src="{{ block.settings.front_image | image_url: width: 400 }}" alt="{{ block.settings.title }}">
+                <a href="{{ product.url }}" class="product__image pt-20 d-block">
+                  {%- if product.featured_image -%}
+                    <img class="font-image" src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}">
                   {%- endif -%}
-                  {%- if block.settings.back_image -%}
-                    <img class="back-image" src="{{ block.settings.back_image | image_url: width: 400 }}" alt="{{ block.settings.title }}">
+                  {%- if product.images[1] -%}
+                    <img class="back-image" src="{{ product.images[1] | image_url: width: 400 }}" alt="{{ product.title }}">
                   {%- endif -%}
                 </a>
                 <div class="product__content">
                   <h4 class="mb-15">
-                    <a class="primary-hover" style="color: #000000; href="{{ block.settings.link | default: '#' }}">{{ block.settings.title }}</a>
+                    <a class="primary-hover" style="color: #000000;" href="{{ product.url }}">{{ product.title }}</a>
                   </h4>
-                  <del>{{ block.settings.old_price }}</del>
-                  <span class="primary-color ml-10">{{ block.settings.new_price }}</span>
+                  {%- if product.compare_at_price -%}
+                    <del>{{ product.compare_at_price | money }}</del>
+                  {%- endif -%}
+                  <span class="primary-color ml-10">{{ product.price | money }}</span>
                   <div class="star mt-20">
-                    {%- for i in (1..block.settings.stars) -%}
-                      <i class="fa-solid fa-star"></i>
-                    {%- endfor -%}
+                    {%- if product.metafields.custom.rating -%}
+                      {%- for i in (1..product.metafields.custom.rating) -%}<i class="fa-solid fa-star"></i>{%- endfor -%}
+                    {%- else -%}
+                      {%- for i in (1..5) -%}<i class="fa-solid fa-star"></i>{%- endfor -%}
+                    {%- endif -%}
                   </div>
                 </div>
-                <a class="product__cart d-block bor-top" href="{{ block.settings.link | default: '#' }}">
-                  <i class="fa-solid fa-cart-shopping primary-color me-1"  style="font-size:16px"></i>
-                    <span  style="color: #000000; font-size:16px" >Add to cart</span>
+                <a class="product__cart d-block bor-top" href="{{ product.url }}">
+                  <i class="fa-solid fa-cart-shopping primary-color me-1" style="font-size:16px"></i>
+                  <span style="color: #000000; font-size:16px">Add to cart</span>
                 </a>
               </div>
             </div>
-            {%- endif -%}
           {%- endfor -%}
         </div>
       </div>
+      {%- endif -%}
 
     </div>
   </div>

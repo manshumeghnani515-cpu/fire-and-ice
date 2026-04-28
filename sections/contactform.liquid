@@ -1,14 +1,19 @@
-<section class="contact pt-130 pb-130">
+<section >
+  <div class="contact pt-130 pb-130" style="background-color: #000">
   <div class="container">
     <div class="row g-4">
       
       <div class="col-lg-6">
-        <div class="content radius-10 bg-image">
-          <h2>Have something in mind? <br>
-            Let's talk.</h2>
-          <p>Adipiscing elit, sed do eiusmod tempor incididunt ut labore <br> et dolore magna
-            aliqua.
-            Ut enim ad minim.</p>
+      <div class="content radius-10 bg-image"
+     style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{{ 'contactformbg.jpg' | asset_url }}');">
+          
+          <h2>
+            {{ section.settings.heading | default: "Have something in mind? <br> Let's talk." }}
+          </h2>
+
+          <p>
+            {{ section.settings.subtext | default: "Adipiscing elit, sed do eiusmod tempor incididunt ut labore <br> et dolore magna aliqua. Ut enim ad minim." }}
+          </p>
 
           <div class="arry">
             <img src="{{ 'arry.png' | asset_url }}" alt="">
@@ -16,27 +21,27 @@
 
           <ul>
             <li>
-              <a href="https://www.google.com/maps/d/viewer?mid=1UZ57Drfs3SGrTgh6mrYjQktu6uY&amp;hl=en_US&amp;ll=18.672105000000013%2C105.68673800000003&amp;z=17"
-                target="_blank">
+              <a href="{{ section.settings.map_link }}" target="_blank">
                 <i class="fa-solid fa-location-dot"></i>
-                785 15h Street, Office 478 Berlin
+                {{ section.settings.address | default: "785 15h Street, Office 478 Berlin" }}
               </a>
             </li>
 
             <li>
-              <a href="tel:1-732-798-0976">
+              <a href="tel:{{ section.settings.phone }}">
                 <i class="fa-solid fa-phone-volume"></i>
-                +1 800 555 45 65
+                {{ section.settings.phone | default: "+1 800 555 45 65" }}
               </a>
             </li>
 
             <li>
-              <a href="mailto:company.info@mail.com">
+              <a href="mailto:{{ section.settings.email }}">
                 <i class="fa-solid fa-envelope"></i>
-                info.stoky@company.com
+                {{ section.settings.email | default: "info.stoky@company.com" }}
               </a>
             </li>
           </ul>
+
         </div>
       </div>
 
@@ -44,10 +49,11 @@
         <div class="form-area">
 
           {% form 'contact' %}
+            
+            <input type="text" name="contact[name]" placeholder="Name" required>
 
-            <input type="text" name="contact[name]" placeholder="Name">
-            <input type="email" name="contact[email]" placeholder="Email">
-
+            <input type="email" name="contact[email]" placeholder="Email" required>
+            <div>
             <select name="contact[subject]" id="subject">
               <option value="0">Select Subject</option>
               <option value="Account">Account</option>
@@ -55,6 +61,7 @@
               <option value="Pricing">Pricing</option>
               <option value="Support">Support</option>
             </select>
+            </div>
 
             <textarea name="contact[body]" id="massage" placeholder="Message..."></textarea>
 
@@ -74,4 +81,88 @@
 
     </div>
   </div>
+
+  </div>
+   <div class="google-map">
+  <iframe
+    src="https://www.google.com/maps?q=15.4909,73.8278&z=14&output=embed"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+</div>
 </section>
+
+{% schema %}
+{
+  "name": "Contact Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address"
+    },
+    {
+      "type": "url",
+      "id": "map_link",
+      "label": "Map Link"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Section"
+    }
+  ]
+}
+{% endschema %}
+<style>
+  .form-area input,
+.form-area textarea,
+.form-area select {
+  background: #191919;
+  border: 1px solid #2a2a2a;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* remove default browser style */
+.form-area select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* custom arrow */
+.form-area select {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+}
+li,a,span{
+  font-size:16px !important ;
+}
+</style>
